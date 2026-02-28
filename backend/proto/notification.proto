@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package notification;
+
+option go_package = "codereview/internal/genproto/notification";
+
+service NotificationService {
+  rpc GetNotifications(GetNotificationsRequest) returns (NotificationsResponse);
+  rpc MarkAsRead(MarkReadRequest) returns (Empty);
+}
+
+message GetNotificationsRequest {
+  string user_id = 1;
+  bool unread_only = 2;
+  int32 limit = 3;
+  int32 offset = 4;
+}
+
+message NotificationsResponse {
+  repeated Notification notifications = 1;
+  int32 unread_count = 2;
+}
+
+message Notification {
+  string id = 1;
+  string user_id = 2;
+  string type = 3;
+  string message = 4;
+  string review_id = 5;
+  bool is_read = 6;
+  string created_at = 7;
+}
+
+message MarkReadRequest {
+  string notification_id = 1;
+  string user_id = 2;
+}
+
+message Empty {}

@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package analysis;
+
+option go_package = "codereview/internal/genproto/analysis";
+
+service AnalysisService {
+  rpc AnalyzeCode(AnalyzeRequest) returns (AnalyzeResponse);
+}
+
+message AnalyzeRequest {
+  string review_id = 1;
+  string code_content = 2;
+  string language = 3;
+}
+
+message AnalyzeResponse {
+  repeated AnalysisFinding findings = 1;
+}
+
+message AnalysisFinding {
+  int32 line_number = 1;
+  string severity = 2;
+  string message = 3;
+  string rule_name = 4;
+}
